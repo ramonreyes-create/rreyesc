@@ -3,11 +3,27 @@
 <b>DEUTSCH ÜBEN &nbsp; / &nbsp; A2 BIS C1</b><h1>Deutschberater für meine Schülerinnen</h1>
 <p>Hallo! Ich bin Ramón, dein digitaler Deutschberater. Wir können sprechen, schreiben oder zusammen für das DSD üben.</p>
 <h2>1. Wähle dein Niveau</h2><div id="levels"></div><p id="sample"></p>
-<h2>2. Starte deinen eigenen Chat</h2>
-<p>Kopiere den Text. Öffne einen neuen Chat in ChatGPT, füge den Text ein und sende ihn ab.</p>
-<button id="copy">Text kopieren</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT öffnen ↗</a><p id="status" role="status"></p>
+<style>
+#levels,#providers,.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,a{margin:0;box-sizing:border-box;max-width:100%;text-decoration:none}
+#providers button{background:white;color:#155852;border:1px solid #9dbbb2;padding:10px 14px}
+#providers button[aria-pressed=true]{background:#ffcd68;color:#172924;border-color:#af7617;font-weight:bold}
+button:hover,a:hover{box-shadow:0 0 0 2px #155852}
+:focus-visible{outline:3px solid #2951bd;outline-offset:3px}
+#sample{border-left:4px solid #eeb847;padding:6px 14px;font-style:italic}
+h2{font-size:1.22em;margin-top:1.5em}
+#status{font-weight:600;color:#155852}
+textarea{font-family:inherit;font-size:16px}
+@media(max-width:520px){.actions>*{width:100%;text-align:center}h1{overflow-wrap:anywhere}}
+</style>
+<h2>2. Wähle deinen KI-Assistenten</h2>
+<div id="providers" role="group" aria-label="KI-Assistent"></div>
+<h2>3. Starte dein Gespräch mit Ramón</h2>
+<p>Kopiere den Starttext. Öffne <strong id="name"></strong> und beginne einen neuen Chat. Füge den Text dort ein und sende ihn ab.</p>
+<div class="actions"><button id="copy">Starttext kopieren</button><a id="launch" target="_blank" rel="noopener noreferrer"></a></div><p id="status" role="status"></p>
 <textarea id="promptText" rows="6" aria-label="Starttext" readonly></textarea>
-<h2>3. Sprich mit Ramón</h2><p>Tippe im Chat auf das Sprachsymbol. Wähle eine männlich klingende Stimme, wenn du möchtest. Du kannst auch schreiben. Sag „Langsamer, bitte“ oder „Gib mir ein Beispiel“, wenn du Hilfe brauchst.</p>
+<p>Du nutzt eine andere KI? Füge den gleichen Starttext in deinen eigenen Chat ein.</p>
+<h2>Lieber sprechen?</h2><p>Wenn dein KI-Assistent einen Sprachmodus anbietet, aktiviere ihn im Chat. Wähle eine männliche Stimme, falls verfügbar. Sag „Langsamer, bitte“ oder „Gib mir ein Beispiel“, wenn du Hilfe brauchst.</p>
 <small>Benutze erfundene Namen und Orte. Teile keine privaten Daten. Übe in deinem eigenen Chat.</small>
 <script>
 const el=id=>document.getElementById(id), examples={A2:'Was machst du gern nach der Schule?',B1:'Erzähl mir von einem Ausflug. Was hat dir besonders gefallen?',B2:'Sollten Handys im Unterricht erlaubt sein? Begründe deine Meinung.',C1:'Inwiefern kann künstliche Intelligenz die Chancengleichheit an Schulen fördern oder gefährden?','Ich weiß es nicht':'Wir finden gemeinsam heraus, welches Niveau zu dir passt.'};
@@ -16,5 +32,23 @@ for(const b of el('levels').children)b.setAttribute('aria-pressed',String(k===b.
 el('sample').textContent=examples[k];el('status').textContent='';
 el('promptText').value='Du bist Ramón, mein männlicher KI-Deutschberater. Sprich mich mit du an. Antworte ausschließlich auf Deutsch, auch wenn ich Spanisch schreibe oder spreche. Erkläre unbekannte Wörter mit einfacheren deutschen Wörtern und Beispielen. '+(k.startsWith('Ich')?'Stelle mir nacheinander drei kurze Fragen mit steigender Schwierigkeit. Beginne bei A2 und schlage mir danach ein vorläufiges Übungsniveau vor.':'Mein Niveau ist '+k+'. Begrüße mich kurz und beginne mit dieser Frage: '+examples[k])+' Passe die Schwierigkeit von A2 bis C1 an. A2: kurze Alltagssätze und Satzanfänge. B1: Erlebnisse und Begründungen. B2: Argumente und Gegenargumente. C1: differenzierte Standpunkte, Stil und Register. Beantworte meine eigenen Fragen zuerst. Lass mich ausreden und stelle nur eine Frage auf einmal. Korrigiere nach meiner Antwort höchstens zwei wichtige Fehler, erkläre sie kurz und lass mich die bessere Form ausprobieren. Erfinde keine Fehler. Beurteile die Aussprache nur, wenn du sie tatsächlich hören kannst. Auf Wunsch übe mit mir Rollenspiele, Schreiben oder die mündliche Kommunikation im DSD I oder II. Gib mir zuerst Gelegenheit, selbst zu antworten. Bitte nie um persönliche Daten. Bei „Schluss“ nenne mir eine Stärke, einen Übungsschwerpunkt und eine kurze Aufgabe.'}
 for(const k of Object.keys(examples)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>select(k);el('levels').append(b)}select('Ich weiß es nicht');
-el('copy').onclick=async()=>{const t=el('promptText');t.focus();t.select();try{await navigator.clipboard.writeText(t.value);el('status').textContent='Kopiert! Jetzt in ChatGPT einfügen.'}catch{el('status').textContent='Der Text ist markiert. Wähle „Kopieren“ oder drücke Strg + C.'}}
+const providers={'ChatGPT':'https://chatgpt.com/','Gemini':'https://gemini.google.com/app','Microsoft Copilot':'https://copilot.microsoft.com/','Claude':'https://claude.ai/new','Perplexity':'https://www.perplexity.ai/'};
+function choose(name){
+ for(const btn of el('providers').children)btn.setAttribute('aria-pressed',String(btn.textContent===name));
+ el('launch').href=providers[name];
+ el('launch').textContent=name+' öffnen ↗';
+ el('name').textContent=name;
+ el('status').textContent='';
+}
+for(const name of Object.keys(providers)){
+ const btn=document.createElement('button');
+ btn.textContent=name;btn.onclick=()=>choose(name);el('providers').append(btn);
+}
+choose('ChatGPT');
+el('copy').onclick=async()=>{
+ const t=el('promptText'),value=t.value;
+ try{await navigator.clipboard.writeText(value);
+ if(t.value===value)el('status').textContent='Kopiert! Jetzt in '+el('name').textContent+' einfügen.'}
+ catch{t.focus();t.select();t.setSelectionRange(0,t.value.length);el('status').textContent='Der Text ist markiert. Wähle „Kopieren“ oder drücke Strg + C.'}
+}
 </script></html>
