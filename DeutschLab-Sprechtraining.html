@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="DeutschLab A2–B1: acht Unterrichtseinheiten für aktives Sprechtraining mit KI als Lerntrainer.">
+  <title>DeutschLab · A2–B1 | Sprechtraining mit KI</title>
+  <style>
+    :root {
+      --ink: #17253d;
+      --muted: #607087;
+      --paper: #f6f8fc;
+      --card: #ffffff;
+      --line: #dce3ed;
+      --navy: #183b66;
+      --blue: #2563a6;
+      --sky: #eaf3ff;
+      --red: #b6313d;
+      --gold: #f1b84b;
+      --green: #24745a;
+      --shadow: 0 16px 42px rgba(24,59,102,.11);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.62;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .skip-link { position: fixed; left: 12px; top: -80px; z-index: 100; padding: 10px 14px; background: white; border-radius: 10px; }
+    .skip-link:focus { top: 12px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      min-height: 72px; padding: 0 5vw;
+      color: white; background: rgba(17,45,80,.96); backdrop-filter: blur(12px);
+      box-shadow: 0 3px 18px rgba(0,0,0,.16);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .03em; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid rgba(255,255,255,.8); border-radius: 12px; color: var(--navy); background: var(--gold); }
+    nav { display: flex; gap: 20px; align-items: center; font-size: .92rem; font-weight: 700; }
+    nav a { color: rgba(255,255,255,.85); text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: white; }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-btn { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: white; border-radius: 11px; padding: 9px 11px; cursor: pointer; font: inherit; }
+    .menu-btn { display: none; }
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 620px; display: grid; align-items: center;
+      padding: 90px 7vw 80px; color: white;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(241,184,75,.34), transparent 24%),
+        radial-gradient(circle at 10% 80%, rgba(75,150,220,.25), transparent 30%),
+        linear-gradient(135deg, #102d50 0%, #1b4e80 63%, #256c8c 100%);
+    }
+    .hero::after { content: ""; position: absolute; right: -80px; bottom: -150px; width: 480px; height: 480px; border: 70px solid rgba(255,255,255,.055); border-radius: 50%; }
+    .hero-inner { position: relative; z-index: 1; width: min(1160px,100%); margin: auto; display: grid; grid-template-columns: 1.35fr .65fr; gap: 70px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; margin-bottom: 18px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(255,255,255,.08); font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 780px; font-size: clamp(3rem,7vw,6.6rem); line-height: .92; letter-spacing: -.055em; }
+    h1 span { display: block; margin-top: 16px; color: var(--gold); font-size: .42em; line-height: 1.05; letter-spacing: -.025em; }
+    .lead { max-width: 690px; margin: 28px 0 30px; font-size: clamp(1.1rem,2vw,1.32rem); color: rgba(255,255,255,.88); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 12px 18px; border: 0; border-radius: 13px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #102d50; background: var(--gold); box-shadow: 0 10px 25px rgba(241,184,75,.23); }
+    .btn-secondary { color: white; border: 1px solid rgba(255,255,255,.36); background: rgba(255,255,255,.08); }
+    .hero-card { position: relative; padding: 30px; border: 1px solid rgba(255,255,255,.2); border-radius: 28px; background: rgba(255,255,255,.1); backdrop-filter: blur(14px); box-shadow: 0 25px 60px rgba(0,0,0,.2); }
+    .hero-card .number { font-size: 4.5rem; font-weight: 900; line-height: 1; color: var(--gold); }
+    .hero-card h2 { margin: 8px 0; font-size: 1.35rem; }
+    .hero-card p { margin: 0 0 18px; color: rgba(255,255,255,.8); }
+    .hero-card ul { margin: 0; padding-left: 20px; }
+    .hero-card li + li { margin-top: 8px; }
+    main section { scroll-margin-top: 90px; }
+    .section { width: min(1160px,calc(100% - 40px)); margin: 0 auto; padding: 86px 0; }
+    .section-tight { padding-top: 12px; }
+    .section-head { max-width: 760px; margin-bottom: 36px; }
+    .kicker { margin: 0 0 8px; color: var(--red); font-size: .8rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0 0 14px; color: var(--navy); font-size: clamp(2rem,4vw,3.35rem); line-height: 1.08; letter-spacing: -.035em; }
+    h3 { color: var(--navy); line-height: 1.25; }
+    .section-head > p { color: var(--muted); font-size: 1.08rem; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .tool-card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 330px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    .tool-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 7px; background: var(--blue); }
+    .tool-card.trainer::before { background: var(--green); }
+    .tool-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 16px; background: var(--sky); font-size: 1.7rem; }
+    .tool-card h3 { margin: 0 0 10px; font-size: 1.45rem; }
+    .tool-card p { color: var(--muted); }
+    .tool-card .btn { align-self: flex-start; margin-top: auto; color: white; background: var(--navy); }
+    .principle { margin-top: 28px; padding: 28px 30px; border-left: 7px solid var(--gold); border-radius: 0 18px 18px 0; background: #fff8e7; box-shadow: 0 9px 30px rgba(45,58,80,.06); }
+    .principle strong { display: block; color: var(--navy); font-size: 1.25rem; }
+    .cycle { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
+    .phase { position: relative; min-height: 168px; padding: 20px 14px; border: 1px solid var(--line); border-radius: 16px; background: white; text-align: center; }
+    .phase b { display: grid; place-items: center; width: 35px; height: 35px; margin: 0 auto 13px; border-radius: 50%; color: white; background: var(--blue); }
+    .phase strong { display: block; color: var(--navy); font-size: .94rem; }
+    .phase span { display: block; margin-top: 7px; color: var(--muted); font-size: .83rem; line-height: 1.35; }
+    .phase:nth-child(5) { border-color: #e8c56e; background: #fffaf0; }
+    .phase:nth-child(5) b { color: var(--navy); background: var(--gold); }
+    .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .contrast-card { padding: 28px; border-radius: 20px; }
+    .contrast-card h3 { margin-top: 0; }
+    .consumer { border: 1px solid #efcbd0; background: #fff5f6; }
+    .trainer { border: 1px solid #bcded1; background: #f1fbf7; }
+    .contrast-card ul { margin-bottom: 0; padding-left: 21px; }
+    .contrast-card li + li { margin-top: 9px; }
+    .sessions-wrap { background: #eaf0f7; }
+    .sessions-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 20px; }
+    .pill { display: inline-flex; gap: 7px; align-items: center; padding: 8px 12px; border-radius: 999px; color: var(--navy); background: white; font-size: .86rem; font-weight: 800; }
+    .session { margin-bottom: 15px; border: 1px solid #d3dce8; border-radius: 18px; background: white; box-shadow: 0 8px 25px rgba(24,59,102,.065); overflow: hidden; }
+    .session summary { list-style: none; display: grid; grid-template-columns: 72px 1fr auto; gap: 18px; align-items: center; padding: 20px 24px; cursor: pointer; }
+    .session summary::-webkit-details-marker { display:none; }
+    .session-no { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; color: white; background: var(--navy); font-weight: 900; }
+    .session-title strong { display: block; color: var(--navy); font-size: 1.18rem; }
+    .session-title small { color: var(--muted); }
+    .chevron { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--sky); transition: transform .2s; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .session-body { padding: 4px 24px 28px 114px; border-top: 1px solid var(--line); }
+    .meta-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 22px 0; }
+    .meta { padding: 14px; border-radius: 13px; background: var(--paper); }
+    .meta b { display: block; margin-bottom: 4px; color: var(--red); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+    .timeline { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: .94rem; }
+    .timeline th, .timeline td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .timeline th { color: white; background: var(--navy); }
+    .timeline th:first-child { width: 105px; border-radius: 9px 0 0 0; }
+    .timeline th:last-child { border-radius: 0 9px 0 0; }
+    .task { margin: 20px 0; padding: 20px; border-left: 5px solid var(--blue); border-radius: 0 14px 14px 0; background: var(--sky); }
+    .task b { display: block; margin-bottom: 7px; color: var(--navy); }
+    .prompt { position: relative; margin: 18px 0; padding: 22px 22px 18px; border-radius: 16px; color: #e9f2ff; background: #112d4e; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .prompt-label { display: block; margin-bottom: 12px; color: var(--gold); font: 800 .76rem Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .copy-btn { position: absolute; right: 12px; top: 12px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.23); border-radius: 9px; color: white; background: rgba(255,255,255,.08); cursor: pointer; }
+    .success { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; padding: 16px 18px; border-radius: 13px; color: #164c3a; background: #e7f7f0; font-weight: 720; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; }
+    .resource-links a { padding: 9px 12px; border-radius: 10px; color: var(--navy); background: var(--sky); font-weight: 750; text-decoration: none; }
+    .assessment-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 24px; }
+    .panel { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .panel h3 { margin-top: 0; }
+    .weights { list-style: none; margin: 0; padding: 0; }
+    .weights li { display: grid; grid-template-columns: 1fr 55px; gap: 12px; margin: 14px 0; }
+    .bar { grid-column: 1/-1; height: 8px; border-radius: 99px; background: #e7ebf0; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--blue),#4a9ac6); }
+    .rules { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; counter-reset: rule; list-style: none; padding: 0; }
+    .rules li { counter-increment: rule; display: flex; align-items: center; gap: 13px; min-height: 64px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 13px; background: white; font-weight: 700; }
+    .rules li::before { content: counter(rule,decimal-leading-zero); color: var(--red); font-weight: 900; }
+    .closing { padding: 80px 30px; text-align: center; color: white; background: linear-gradient(135deg,#102d50,#1c598a); }
+    .closing h2 { color: white; }
+    .closing p { max-width: 720px; margin: 18px auto 28px; color: rgba(255,255,255,.8); }
+    footer { padding: 24px; text-align: center; color: #cbd8e8; background: #0d2542; font-size: .88rem; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; padding: 11px 15px; border-radius: 10px; color: white; background: #173b65; box-shadow: var(--shadow); opacity: 0; transform: translateY(15px); pointer-events:none; transition:.25s; }
+    .toast.show { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      nav { display: none; position: absolute; left: 0; right: 0; top: 72px; padding: 18px 5vw 22px; flex-direction: column; align-items: flex-start; background: #112d50; }
+      nav.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { max-width: 520px; }
+      .cycle { grid-template-columns: repeat(3,1fr); }
+      .session-body { padding-left: 24px; }
+      .assessment-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .topbar { padding: 0 16px; }
+      .brand span:last-child { display:none; }
+      .hero { padding: 70px 20px 60px; }
+      .hero-inner { gap: 35px; }
+      .hero-card { padding: 22px; }
+      .section { width: min(100% - 28px,1160px); padding: 62px 0; }
+      .tool-grid, .contrast, .meta-grid, .rules { grid-template-columns: 1fr; }
+      .cycle { grid-template-columns: repeat(2,1fr); }
+      .session summary { grid-template-columns: 48px 1fr auto; gap: 11px; padding: 16px 13px; }
+      .session-no { width: 46px; height: 46px; border-radius: 12px; }
+      .session-title small { display:none; }
+      .session-body { padding: 3px 14px 22px; }
+      .timeline { font-size: .85rem; }
+      .timeline th, .timeline td { padding: 9px 8px; }
+      .prompt { padding: 52px 15px 17px; font-size: .83rem; }
+      .copy-btn { left: 12px; right:auto; }
+    }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      .topbar, .button-row, .sessions-toolbar, .copy-btn, .closing .btn, .toast { display:none !important; }
+      .hero { min-height: auto; padding: 35px; color: var(--ink); background: white; border-bottom: 3px solid var(--navy); }
+      .hero h1 { color: var(--navy); font-size: 38pt; }
+      .hero-card { color: var(--ink); border: 1px solid var(--line); background: white; box-shadow:none; }
+      .hero-card p { color: var(--muted); }
+      .section { width: 100%; padding: 24px 0; }
+      .sessions-wrap { background: white; }
+      details { break-inside: avoid; }
+      details:not([open]) > *:not(summary) { display:block; }
+      .session { box-shadow:none; }
+      .session-body { padding-left: 24px; }
+      .closing { color: var(--ink); background:white; }
+      .closing h2 { color:var(--navy); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="#start"><span class="brand-mark">D</span><span>DEUTSCHLAB · A2–B1</span></a>
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="#werkzeuge">Werkzeuge</a><a href="#modell">Lernmodell</a><a href="#stunden">8 Stunden</a><a href="#evaluation">Evaluation</a><a href="#regeln">Regeln</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="printBtn" title="Drucken / als PDF speichern">⎙</button>
+      <button class="icon-btn" id="fullBtn" title="Vollbild">⛶</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </header>
+
+  <section class="hero" id="start">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Sprechtraining · 8 × 45 Minuten</div>
+        <h1>Sprich los!<span>KI als Trainerin, nicht als Autorin.</span></h1>
+        <p class="lead">Ein Lernweg für aktive, selbstständige Kommunikation: selbst denken, selbst formulieren, mit KI trainieren und schließlich ohne Hilfe sprechen.</p>
+        <div class="button-row"><a class="btn btn-primary" href="#stunden">Die 8 Stunden entdecken →</a><a class="btn btn-secondary" href="#werkzeuge">Direkt üben</a></div>
+      </div>
+      <aside class="hero-card" aria-label="Projektübersicht">
+        <div class="number">8</div><h2>Unterrichtseinheiten</h2><p>Ein vollständiges Pilotprojekt für A2–B1 und die Vorbereitung auf DSD I.</p>
+        <ul><li>Produktion vor Korrektur</li><li>Feedback statt fertiger Lösungen</li><li>Transfer ohne KI</li><li>Reflexion und Lernportfolio</li></ul>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section" id="werkzeuge">
+      <div class="section-head"><p class="kicker">Deutsch sprechen</p><h2>Zwei Werkzeuge, ein Ziel</h2><p>Die digitalen Werkzeuge sind Trainingsräume. Die Schülerin formuliert, entscheidet und spricht selbst.</p></div>
+      <div class="tool-grid">
+        <article class="tool-card"><div class="tool-icon">🎙️</div><h3>DSD I · Sprechsimulator mit Aufnahme</h3><p>Eine Antwort aufnehmen, anhören, konkrete Verbesserungen erkennen und dieselbe Aufgabe ein zweites Mal selbstständiger lösen.</p><a class="btn" href="https://ramonreyes-create.github.io/rreyesc/DSD-I-Teil-1-Sprechsimulator-con-grabacion.html" target="_blank" rel="noopener">Simulator öffnen ↗</a></article>
+        <article class="tool-card trainer"><div class="tool-icon">💬</div><h3>KI-Deutschberater</h3><p>Eine geführte Unterhaltung: Die KI stellt jeweils eine Frage, wartet, gibt Hinweise und hilft bei der Selbstkorrektur.</p><a class="btn" href="https://ramonreyes-create.github.io/rreyesc/index" target="_blank" rel="noopener">Trainer öffnen ↗</a></article>
+      </div>
+      <div class="principle"><strong>Die KI unterstützt mich beim Lernen, aber sie lernt nicht für mich.</strong> Das Lernziel ist nicht der beste KI-Text, sondern das, was die Schülerin anschließend ohne KI ausdrücken kann.</div>
+    </section>
+
+    <section class="section section-tight" id="modell">
+      <div class="section-head"><p class="kicker">DeutschLab-Methode</p><h2>Vom Entdecken zum selbstständigen Anwenden</h2><p>Jede Stunde folgt demselben Lernzyklus. Die entscheidende Phase ist <b>Anwenden</b>: Dort zeigt sich, ob wirklich gelernt wurde.</p></div>
+      <div class="cycle" aria-label="Lernzyklus">
+        <div class="phase"><b>1</b><strong>Entdecken</strong><span>Fragen stellen und Vorwissen aktivieren</span></div>
+        <div class="phase"><b>2</b><strong>Produzieren</strong><span>Eigene Antworten und Ideen formulieren</span></div>
+        <div class="phase"><b>3</b><strong>Trainieren</strong><span>Mit der KI interagieren und ausprobieren</span></div>
+        <div class="phase"><b>4</b><strong>Verbessern</strong><span>Fehler verstehen und selbst korrigieren</span></div>
+        <div class="phase"><b>5</b><strong>Anwenden</strong><span>Das Gelernte ohne KI zeigen</span></div>
+        <div class="phase"><b>6</b><strong>Reflektieren</strong><span>Fortschritte und nächste Ziele erkennen</span></div>
+      </div>
+      <div class="contrast">
+        <div class="contrast-card consumer"><h3>KI als Informationsautomat</h3><ul><li>liefert fertige Antworten</li><li>schreibt Texte für die Schülerin</li><li>korrigiert alles sofort</li><li>fördert Abhängigkeit und Kopieren</li></ul></div>
+        <div class="contrast-card trainer"><h3>KI als Lerntrainerin</h3><ul><li>stellt gezielte Fragen</li><li>wartet auf eigene Formulierungen</li><li>gibt Hinweise statt Lösungen</li><li>fordert Transfer ohne technische Hilfe</li></ul></div>
+      </div>
+    </section>
+
+    <div class="sessions-wrap" id="stunden">
+      <section class="section">
+        <div class="section-head"><p class="kicker">Implementierung</p><h2>Acht Stunden für aktive Kommunikation</h2><p>Jede Einheit dauert 45 Minuten. Die Unterrichtsplanung ist auf Spanisch formuliert; die Arbeitsaufträge und Trainer-Prompts für die Schülerinnen stehen auf Deutsch.</p></div>
+        <div class="sessions-toolbar"><span class="pill">⏱ 8 × 45 Minuten</span><button class="btn" id="expandBtn" style="background:white;color:var(--navy);border:1px solid var(--line)">Alle Stunden öffnen</button></div>
+
+        <details class="session" open><summary><span class="session-no">01</span><span class="session-title"><strong>Die KI als Sprachpartner</strong><small>Aprender a usar la IA como entrenadora</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>La IA como compañera de aprendizaje</div><div class="meta"><b>Objetivo</b>Distinguir entre obtener respuestas y aprender</div><div class="meta"><b>Producto</b>Conversación breve y autónoma</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Pregunta inicial: <i>Wie kann uns KI beim Deutschlernen helfen?</i></td></tr><tr><td>5–12 min</td><td>Comparar dos usos: pedir una respuesta completa o pedir ayuda para construirla.</td></tr><tr><td>12–17 min</td><td>Presentar las reglas de DeutschLab y el principio «Ich denke zuerst selbst».</td></tr><tr><td>17–30 min</td><td>Conversación individual con el KI-Deutschberater sobre Freizeit.</td></tr><tr><td>30–40 min</td><td>Repetir la conversación en parejas, sin dispositivos.</td></tr><tr><td>40–45 min</td><td>Reflexión: ¿qué puedo decir ahora sin IA?</td></tr></tbody></table>
+          <div class="task"><b>Arbeitsauftrag</b>Sprich mit deinem KI-Sprachpartner über deine Freizeit. Beantworte die Fragen selbst. Bitte die KI, deine Fehler zu erklären, aber nicht deine Antworten zu formulieren.</div>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Du bist mein Deutschcoach. Mein Niveau ist A2–B1.
+Sprich mit mir ausschließlich auf Deutsch. Stelle immer nur eine Frage und warte auf meine Antwort. Korrigiere höchstens zwei wichtige Fehler und erkläre sie mit einfachen Worten. Gib mir keine fertigen Antworten. Hilf mir, selbst eine bessere Antwort zu formulieren. Unser Thema ist Freizeit.</div>
+          <div class="success">✓ Indicador de logro: mantiene una conversación breve sin leer respuestas generadas.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">02</span><span class="session-title"><strong>Die Wortschatz-Challenge</strong><small>Vocabulario activo para hablar</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Schule und Alltag</div><div class="meta"><b>Objetivo</b>Activar ocho expresiones nuevas</div><div class="meta"><b>Producto</b>Presentación oral con cinco expresiones</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Activación del vocabulario conocido.</td></tr><tr><td>5–12 min</td><td>Descubrir ocho expresiones con explicaciones simples en alemán.</td></tr><tr><td>12–22 min</td><td>Crear ejemplos propios; la IA no escribe las frases.</td></tr><tr><td>22–32 min</td><td>Juego de definición, ejemplo y pregunta dirigido por la IA.</td></tr><tr><td>32–40 min</td><td>Desafío oral en parejas sin dispositivos.</td></tr><tr><td>40–45 min</td><td>Autoevaluación del vocabulario realmente activo.</td></tr></tbody></table>
+          <div class="task"><b>Wortschatz</b>sich konzentrieren · sich vorbereiten · Verantwortung übernehmen · selbstständig · gemeinsam · eine Entscheidung treffen · Schwierigkeiten haben · Fortschritte machen</div>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Erkläre mir diese Wörter mit einfachen deutschen Sätzen. Nenne keine Übersetzung. Stelle mir danach nacheinander Aufgaben, damit ich selbst Beispielsätze bilde. Wenn mein Satz nicht passt, gib mir zuerst einen Hinweis. Am Ende führe mit mir ein kurzes Gespräch, in dem ich mindestens fünf Ausdrücke benutze.</div>
+          <div class="success">✓ Indicador de logro: utiliza correctamente al menos cinco expresiones nuevas sin consultar el computador.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">03</span><span class="session-title"><strong>Die Fehlerdetektivin</strong><small>Comprender y autocorregir errores</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Aprender a partir del error</div><div class="meta"><b>Objetivo</b>Desarrollar estrategias de autocorrección</div><div class="meta"><b>Producto</b>Texto, registro de errores y versión corregida</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Presentación del desafío y del protocolo de pistas.</td></tr><tr><td>5–15 min</td><td>Redacción individual: <i>Mein normaler Schultag</i>, 60–100 palabras, sin IA.</td></tr><tr><td>15–25 min</td><td>La IA marca hasta cinco errores y da pistas, sin corregirlos.</td></tr><tr><td>25–35 min</td><td>Autocorrección y explicación del cambio.</td></tr><tr><td>35–42 min</td><td>Crear frases nuevas con las estructuras aprendidas.</td></tr><tr><td>42–45 min</td><td>Registrar un error útil en el portafolio.</td></tr></tbody></table>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Markiere höchstens fünf wichtige Fehler in meinem Text, aber korrigiere sie nicht. Gib zu jedem Fehler einen kurzen Hinweis: Wortstellung, Verbform, Artikel, Kasus oder Rechtschreibung. Warte auf meine Korrektur. Erkläre erst danach, warum sie richtig oder noch nicht richtig ist. Zum Schluss fordere mich auf, einen neuen Beispielsatz zu bilden.</div>
+          <div class="success">✓ Indicador de logro: comprende y corrige sus errores y transfiere la estructura a frases nuevas.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">04</span><span class="session-title"><strong>Unterwegs in Deutschland</strong><small>Resolver situaciones reales de viaje</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Situaciones cotidianas</div><div class="meta"><b>Objetivo</b>Interactuar y reaccionar espontáneamente</div><div class="meta"><b>Producto</b>Juego de roles sin tecnología</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Activar situaciones: Bahnhof, Restaurant, Jugendherberge, Stadt, Geschäft.</td></tr><tr><td>5–12 min</td><td>Preparar expresiones útiles y una intención comunicativa.</td></tr><tr><td>12–25 min</td><td>Primera simulación con la IA como interlocutora.</td></tr><tr><td>25–35 min</td><td>Nueva situación sorpresa y cambio de rol.</td></tr><tr><td>35–42 min</td><td>Juego de roles en parejas sin IA.</td></tr><tr><td>42–45 min</td><td>Retroalimentación con dos logros y una meta.</td></tr></tbody></table>
+          <div class="task"><b>Redemittel</b>Entschuldigung, könnten Sie mir helfen? · Wie komme ich …? · Ich hätte gern … · Was kostet das? · Wann fährt der nächste Zug?</div>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Spiele eine Person in einer Alltagssituation in Deutschland. Verrate mir nicht vorher, was ich sagen soll. Reagiere natürlich auf meine Antworten und stelle jeweils nur eine Frage. Wenn ich nicht weiterkomme, gib mir zwei Stichwörter, aber keinen vollständigen Satz. Wechsle danach die Situation.</div>
+          <div class="success">✓ Indicador de logro: resuelve una situación comunicativa nueva de manera autónoma.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">05</span><span class="session-title"><strong>Eine Geschichte mit KI</strong><small>Creatividad y narración propia</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Narración creativa</div><div class="meta"><b>Objetivo</b>Organizar y contar una historia propia</div><div class="meta"><b>Producto</b>Historia breve y narración oral</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Leer el inicio de una historia.</td></tr><tr><td>5–12 min</td><td>Definir personajes, problema y final con ideas propias.</td></tr><tr><td>12–25 min</td><td>Redactar individualmente sin generación de texto.</td></tr><tr><td>25–32 min</td><td>La IA pregunta para aclarar o enriquecer, sin reescribir.</td></tr><tr><td>32–40 min</td><td>Narrar oralmente sin leer el texto completo.</td></tr><tr><td>40–45 min</td><td>Reflexionar sobre conectores y fluidez.</td></tr></tbody></table>
+          <div class="task"><b>Geschichtenanfang</b>Eines Morgens kommt eine Schülerin in die Schule. Alles sieht ganz normal aus. Doch plötzlich entdeckt sie einen geheimnisvollen Brief auf ihrem Tisch …</div>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Hilf mir, meine eigene Geschichte zu entwickeln. Schreibe die Geschichte nicht für mich und mache keine fertigen Vorschläge. Stelle mir nacheinander Fragen zu Figur, Ort, Problem, Wendepunkt und Ende. Prüfe danach, ob meine Geschichte verständlich aufgebaut ist, und nenne höchstens zwei Stellen, die ich selbst verbessern kann.</div>
+          <div class="success">✓ Indicador de logro: desarrolla una historia original y la narra con sus propias palabras.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">06</span><span class="session-title"><strong>Diskutieren und argumentieren</strong><small>Opinar, justificar y reaccionar</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Sollten Handys in der Schule erlaubt sein?</div><div class="meta"><b>Objetivo</b>Defender una opinión con argumentos</div><div class="meta"><b>Producto</b>Debate presencial</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Tomar posición y formular una razón propia.</td></tr><tr><td>5–12 min</td><td>Preparar dos argumentos y un ejemplo.</td></tr><tr><td>12–25 min</td><td>La IA adopta una posición diferente y formula objeciones.</td></tr><tr><td>25–32 min</td><td>Mejorar argumentos, no memorizar respuestas.</td></tr><tr><td>32–42 min</td><td>Debate en parejas o grupos, sin dispositivos.</td></tr><tr><td>42–45 min</td><td>Autoevaluar claridad, reacción y conectores.</td></tr></tbody></table>
+          <div class="task"><b>Redemittel</b>Meiner Meinung nach … · Ich denke das, weil … · Ein Beispiel dafür ist … · Das sehe ich anders. · Deshalb finde ich, dass …</div>
+          <div class="prompt"><button class="copy-btn">Kopieren</button><span class="prompt-label">Trainer-Prompt</span>Trainiere mit mir eine Diskussion. Frage zuerst nach meiner Meinung. Nimm dann eine andere Position ein. Stelle kritische Rückfragen, damit ich meine Argumente genauer erkläre. Gib keine Argumente, die ich einfach übernehmen kann. Nach drei Gesprächsrunden nenne mir eine Stärke und stelle mir eine Verbesserungsfrage.</div>
+          <div class="success">✓ Indicador de logro: expresa una opinión, da dos argumentos y reacciona a un contraargumento.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">07</span><span class="session-title"><strong>DSD I · Prüfungstraining</strong><small>Grabar, escuchar, mejorar y repetir</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Preparación oral DSD I</div><div class="meta"><b>Objetivo</b>Mejorar fluidez y autocorrección</div><div class="meta"><b>Producto</b>Dos grabaciones y conversación autónoma</div></div>
+          <div class="resource-links"><a href="https://ramonreyes-create.github.io/rreyesc/DSD-I-Teil-1-Sprechsimulator-con-grabacion.html" target="_blank" rel="noopener">🎙 Sprechsimulator</a><a href="https://ramonreyes-create.github.io/rreyesc/index" target="_blank" rel="noopener">💬 KI-Deutschberater</a></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Presentar objetivos y criterios de observación.</td></tr><tr><td>5–12 min</td><td>Primera respuesta grabada, sin guion generado.</td></tr><tr><td>12–18 min</td><td>Escuchar y anotar un logro y dos mejoras.</td></tr><tr><td>18–28 min</td><td>Entrenar las dificultades con preguntas del KI-Deutschberater.</td></tr><tr><td>28–35 min</td><td>Segunda grabación de la misma tarea.</td></tr><tr><td>35–42 min</td><td>Responder preguntas nuevas de una compañera sin IA.</td></tr><tr><td>42–45 min</td><td>Comparar ambas producciones con evidencia concreta.</td></tr></tbody></table>
+          <div class="task"><b>Lernsequenz</b>Sprechen → Aufnehmen → Anhören → Verbessern → Wiederholen</div>
+          <div class="success">✓ Indicador de logro: identifica mejoras entre grabaciones y responde espontáneamente a preguntas nuevas.</div>
+        </div></details>
+
+        <details class="session"><summary><span class="session-no">08</span><span class="session-title"><strong>Was kann ich jetzt ohne KI?</strong><small>Evaluación de la autonomía lingüística</small></span><span class="chevron">⌄</span></summary><div class="session-body">
+          <div class="meta-grid"><div class="meta"><b>Tema</b>Transferencia y autonomía</div><div class="meta"><b>Objetivo</b>Demostrar lo aprendido sin IA</div><div class="meta"><b>Producto</b>Evaluación oral, escrita y reflexión</div></div>
+          <table class="timeline"><thead><tr><th>Tiempo</th><th>Desarrollo de la clase</th></tr></thead><tbody><tr><td>0–5 min</td><td>Presentar el desafío final y guardar los dispositivos.</td></tr><tr><td>5–15 min</td><td>Producción escrita individual sin IA.</td></tr><tr><td>15–30 min</td><td>Evaluación oral en parejas con preguntas nuevas.</td></tr><tr><td>30–38 min</td><td>Comparar con las primeras producciones del portafolio.</td></tr><tr><td>38–45 min</td><td>Autoevaluación y compromiso para el próximo aprendizaje.</td></tr></tbody></table>
+          <div class="task"><b>Schriftlich</b>Was hast du in diesem Projekt gelernt? Wie kann KI dir beim Deutschlernen helfen? Schreibe einen eigenen Text.<br><br><b>Mündlich</b>Was kannst du jetzt besser? Welche Schwierigkeiten hattest du? Wann ist KI hilfreich? Wann solltest du ohne KI arbeiten?</div>
+          <div class="success">✓ Indicador de logro: aplica conocimientos y estrategias nuevas sin depender de la tecnología.</div>
+        </div></details>
+      </section>
+    </div>
+
+    <section class="section" id="evaluation">
+      <div class="section-head"><p class="kicker">Evidencia de aprendizaje</p><h2>Evaluar el proceso y la autonomía</h2><p>La calidad del resultado cuenta, pero también cómo la alumna pregunta, practica, corrige y transfiere lo aprendido.</p></div>
+      <div class="assessment-grid">
+        <article class="panel"><h3>Ponderación sugerida</h3><ul class="weights"><li><span>Comunicación oral autónoma</span><b>30 %</b><div class="bar"><span style="width:30%"></span></div></li><li><span>Producción escrita propia</span><b>20 %</b><div class="bar"><span style="width:20%"></span></div></li><li><span>Uso pedagógico de la IA</span><b>15 %</b><div class="bar"><span style="width:15%"></span></div></li><li><span>Capacidad de autocorrección</span><b>15 %</b><div class="bar"><span style="width:15%"></span></div></li><li><span>Vocabulario activo</span><b>10 %</b><div class="bar"><span style="width:10%"></span></div></li><li><span>Reflexión y autoevaluación</span><b>10 %</b><div class="bar"><span style="width:10%"></span></div></li></ul></article>
+        <article class="panel"><h3>Portafolio de progreso</h3><table class="timeline"><thead><tr><th>Stunde</th><th>Evidencia</th></tr></thead><tbody><tr><td>1</td><td>Primera conversación y reflexión</td></tr><tr><td>2</td><td>Registro de vocabulario activo</td></tr><tr><td>3</td><td>Texto original y protocolo de errores</td></tr><tr><td>4</td><td>Registro del juego de roles</td></tr><tr><td>5</td><td>Historia original</td></tr><tr><td>6</td><td>Argumentos propios y reacción</td></tr><tr><td>7</td><td>Primera y segunda grabación</td></tr><tr><td>8</td><td>Evaluación autónoma y reflexión final</td></tr></tbody></table></article>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="regeln">
+      <div class="section-head"><p class="kicker">Verantwortung</p><h2>Die zehn DeutschLab-Regeln</h2></div>
+      <ol class="rules"><li>Ich denke zuerst selbst.</li><li>Ich formuliere meine eigenen Antworten.</li><li>Ich kopiere keine KI-Texte.</li><li>Ich stelle gezielte Fragen.</li><li>Ich überprüfe die Informationen.</li><li>Ich lerne aus meinen Fehlern.</li><li>Ich benutze neue Wörter aktiv.</li><li>Ich schütze meine persönlichen Daten.</li><li>Ich übe auch ohne KI.</li><li>Ich übernehme Verantwortung für mein Lernen.</li></ol>
+    </section>
+  </main>
+
+  <section class="closing"><h2>Selbst denken. Selbst entdecken.<br>Selbst sprechen.</h2><p>KI als Lernpartnerin, nicht als Autorin. Der Erfolg zeigt sich in dem, was die Schülerin am Ende selbstständig sagen, schreiben und verbessern kann.</p><a class="btn btn-primary" href="#stunden">Mit Stunde 1 beginnen</a></section>
+  <footer>CSUV DeutschLab · A2–B1 · Deutsch lernen mit KI</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Prompt kopiert</div>
+  <script>
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('fullBtn').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+    const sessions = [...document.querySelectorAll('.session')];
+    const expandBtn = document.getElementById('expandBtn');
+    expandBtn.addEventListener('click', () => { const shouldOpen = sessions.some(s => !s.open); sessions.forEach(s => s.open = shouldOpen); expandBtn.textContent = shouldOpen ? 'Alle Stunden schließen' : 'Alle Stunden öffnen'; });
+    const toast = document.getElementById('toast');
+    document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+      const prompt = btn.parentElement.cloneNode(true); prompt.querySelectorAll('button,.prompt-label').forEach(el => el.remove());
+      try { await navigator.clipboard.writeText(prompt.textContent.trim()); toast.textContent = 'Prompt kopiert'; }
+      catch { toast.textContent = 'Bitte Text manuell kopieren'; }
+      toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+    }));
+  </script>
+</body>
+</html>
