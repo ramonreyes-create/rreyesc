@@ -1,0 +1,36 @@
+{
+  "news": [
+    {"title":["Informationen vor der Reise","Información antes del viaje"],"text":["Flugzeiten und Aktivitäten werden vor der Abreise überprüft. Beachtet die aktuellen Hinweise des Koordinationsteams im vereinbarten Kommunikationskanal.","Los vuelos y las actividades se revisan antes de partir. Consulten las indicaciones actualizadas del equipo de coordinación por el canal acordado."],"date":"2026-12-25"},
+    {"title":["Willkommen bei Unsere Reise!","¡Bienvenidas a Unsere Reise!"],"text":["Hier findet ihr Informationen zur Vorbereitung und zum kulturellen Programm unserer Europareise.","Aquí encontrarán información para preparar nuestro viaje a Europa y conocer su programa cultural."],"date":"2026-12-22"}
+  ],
+  "agenda": [
+    {"title":["Reisevorbereitung","Preparación del viaje"],"text":["Dokumente und Gepäck kontrollieren und die Hinweise des Koordinationsteams lesen.","Revisar los documentos y el equipaje, y leer las indicaciones de coordinación."]},
+    {"title":["Kultur und Begegnung","Cultura y encuentros"],"text":["Bereitet euch auf Besichtigungen, kulturelle Begegnungen und den Schulalltag vor.","Prepárense para visitas, encuentros culturales y actividades escolares."]},
+    {"title":["Tagesinformationen","Información diaria"],"text":["Das verbindliche Tagesprogramm, Treffpunkte und Uhrzeiten werden über den vereinbarten geschützten Schulkanal mitgeteilt.","La agenda diaria oficial, los puntos de encuentro y los horarios se comunican por el canal protegido del colegio."]}
+  ],
+  "stage": [
+    {"title":["Toronto · Kanada","Toronto · Canadá"],"text":["Stadtleben, moderne Architektur und mehrsprachige Begegnungen.","Vida urbana, arquitectura moderna y encuentros multilingües."]},
+    {"title":["Berlin · Deutschland","Berlín · Alemania"],"text":["Geschichte, Erinnerungskultur, deutsche Teilung und Wiedervereinigung.","Historia, memoria, división y reunificación alemana."]},
+    {"title":["München und Bayern","Múnich y Baviera"],"text":["Kultur, Architektur und historisches Lernen.","Cultura, arquitectura y aprendizaje histórico."]},
+    {"title":["Montauban · Frankreich","Montauban · Francia"],"text":["Schulalltag, interkulturelle Begegnungen und Sprachenpraxis.","Vida escolar, encuentros interculturales y práctica lingüística."]},
+    {"title":["Köln · Deutschland","Colonia · Alemania"],"text":["Stadtgeschichte, Kultur und Begegnungen.","Historia urbana, cultura y encuentros."]}
+  ],
+  "flight": [
+    {"title":["Vor dem Flug","Antes del vuelo"],"text":["Haltet eure Reisedokumente griffbereit. Prüft die Hinweise der Fluggesellschaft und des Koordinationsteams.","Tengan sus documentos de viaje a mano y revisen las indicaciones de la aerolínea y coordinación."]},
+    {"title":["Fluginformationen","Información de vuelos"],"text":["Konkrete Flugnummern, Zeiten und Treffpunkte werden ausschließlich im geschützten Schulkanal mitgeteilt.","Los números de vuelo, horarios y puntos de encuentro se comunican únicamente en el canal protegido del colegio."]}
+  ],
+  "stay": [
+    {"title":["In der Unterkunft","En el alojamiento"],"text":["Beachtet die Hausordnung, respektiert die anderen Gäste und achtet auf eure persönlichen Sachen.","Respeten el reglamento, a los demás huéspedes y cuiden sus pertenencias."]},
+    {"title":["Gastfamilien","Familias anfitrionas"],"text":["Begegnet euren Gastfamilien respektvoll und nehmt am Alltag teil. Persönliche Adressen werden nicht öffentlich angezeigt.","Sean respetuosas con las familias anfitrionas y participen de su vida cotidiana. Las direcciones personales no se publican."]}
+  ],
+  "transport": [
+    {"title":["Gemeinsam unterwegs","Traslados en grupo"],"text":["Bleibt bei der Gruppe und beachtet die Hinweise der Lehrkräfte. Konkrete Verbindungen und Treffpunkte werden privat mitgeteilt.","Permanezcan con el grupo y sigan las indicaciones de los docentes. Las conexiones específicas y puntos de encuentro se comunican en privado."]}
+  ],
+  "guide": [
+    {"title":["Vor der Abreise","Antes de la salida"],"text":["Überprüft die Packliste, bewahrt eure Reisedokumente sicher auf und ladet eure Handys auf.","Revisen la lista de equipaje, guarden sus documentos de viaje de forma segura y carguen sus celulares."]},
+    {"title":["Unterwegs","Durante el viaje"],"text":["Bleibt bei der Gruppe und informiert bei unvorhergesehenen Ereignissen die verantwortliche Lehrkraft. Lernt andere Kulturen respektvoll kennen.","Permanezcan con el grupo e informen de los imprevistos al profesor responsable. Conozcan otras culturas con respeto."]}
+  ],
+  "contact": [
+    {"title":["Kontakt zum Koordinationsteam","Contacto con coordinación"],"text":["Benutzt bei Fragen und unvorhergesehenen Ereignissen den vereinbarten offiziellen Kommunikationskanal. Persönliche Kontaktinformationen werden hier nicht veröffentlicht.","Ante consultas o imprevistos, utilicen el canal oficial acordado con los profesores. Aquí no se publican datos personales de contacto."]}
+  ]
+}
